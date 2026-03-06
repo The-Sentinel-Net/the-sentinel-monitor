@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Dark Minimal Palette — orange + teal accents only ── */
+  --color-bg-primary: #06070a;
+  --color-bg-secondary: #0c0d12;
+  --color-border: rgba(69, 162, 158, 0.15);
+  --color-border-active: rgba(69, 162, 158, 0.40);
+  --color-accent: #45A29E;
+  --color-accent-dim: rgba(69, 162, 158, 0.60);
+  --color-accent-bg: rgba(69, 162, 158, 0.08);
+  --color-orange: #FF4F00;
+  --color-orange-dim: rgba(255, 79, 0, 0.60);
+  --color-orange-bg: rgba(255, 79, 0, 0.08);
+  --color-text-1: #ffffff;
+  --color-text-2: rgba(255, 255, 255, 0.85);
+  --color-text-3: rgba(255, 255, 255, 0.65);
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+  --shadow-glow: 0 0 10px rgba(69, 162, 158, 0.25);
+  --shadow-panel: 0 10px 40px -10px rgba(0, 0, 0, 0.8);
+  --inner-glow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+/* ── Color Blind Accessible Theme (Protanopia/Deuteranopia Safe) ── */
+.theme-color-blind {
+  /* Sky Blue replacing Teal */
+  --color-accent: #00A2EE;
+  --color-border: rgba(0, 162, 238, 0.20);
+  --color-border-active: rgba(0, 162, 238, 0.50);
+  --color-accent-dim: rgba(0, 162, 238, 0.75);
+  --color-accent-bg: rgba(0, 162, 238, 0.12);
+
+  /* Bright Gold replacing Orange */
+  --color-orange: #FFC857;
+  --color-orange-dim: rgba(255, 200, 87, 0.85);
+  --color-orange-bg: rgba(255, 200, 87, 0.15);
+
+  --shadow-glow: 0 0 12px rgba(0, 162, 238, 0.35);
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--color-bg-primary);
+    color: var(--color-text-1);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(69, 162, 158, 0.18);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(69, 162, 158, 0.3);
+}
+
+/* ── Panel — glass look with blur ── */
+.panel {
+  background: rgba(6, 7, 10, 0.75);
+  backdrop-filter: blur(32px) saturate(1.2);
+  -webkit-backdrop-filter: blur(32px) saturate(1.2);
+  border: 1px solid var(--color-border);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.9), var(--inner-glow);
+}
+
+.panel-solid {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+/* ── Typography ── */
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-3);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.display {
+  font-family: var(--font-display);
+}
+
+/* ── HUD Crosshair Markers ── */
+.hud-corner-tl,
+.hud-corner-tr,
+.hud-corner-bl,
+.hud-corner-br {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 2px var(--color-accent));
+}
+
+.hud-corner-tl {
+  top: -2px;
+  left: -2px;
+  border-top: 2px solid var(--color-accent);
+  border-left: 2px solid var(--color-accent);
+}
+
+.hud-corner-tr {
+  top: -2px;
+  right: -2px;
+  border-top: 2px solid var(--color-accent);
+  border-right: 2px solid var(--color-accent);
+}
+
+.hud-corner-bl {
+  bottom: -2px;
+  left: -2px;
+  border-bottom: 2px solid var(--color-accent);
+  border-left: 2px solid var(--color-accent);
+}
+
+.hud-corner-br {
+  bottom: -2px;
+  right: -2px;
+  border-bottom: 2px solid var(--color-accent);
+  border-right: 2px solid var(--color-accent);
+}
+
+/* ── Range Input ── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  border-radius: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 0;
+  background: var(--color-accent);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 8px var(--color-accent);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 12px var(--color-accent);
+  transform: scale(1.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 0;
+  background: var(--color-accent);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 8px var(--color-accent);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  box-shadow: 0 0 12px var(--color-accent);
+  transform: scale(1.2);
+}
+
+/* ── Animations ── */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-fade {
+  animation: fade-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-left {
+  animation: slide-left 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-up {
+  animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Mobile touch targets ── */
+@media (max-width: 640px) {
+  input[type="range"]::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+  }
+
+  input[type="range"] {
+    height: 4px;
+  }
+}

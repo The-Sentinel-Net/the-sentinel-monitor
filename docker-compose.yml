@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  vortex-ui:
+    build: .
+    ports:
+      - "80:80"
+    environment:
+      # Set backend URLs if the application expects to hit a specific domain.
+      # By default, these fall back to NASA's public APIs thanks to our recent fixes.
+      - VITE_SENTINEL_URL=http://localhost:3400
+    restart: unless-stopped
